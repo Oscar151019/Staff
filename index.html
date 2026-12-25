@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Universal</title>
+  <title>Portal de Accesos</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -18,89 +18,247 @@
       --radius: 14px;
       --card-min: 280px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .app { max-width: 1140px; margin: 0 auto; }
 
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Banner / Imagen principal */
     .hero {
       position: relative;
       border-radius: calc(var(--radius) + 2px);
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 16px;
-      min-height: 190px;
+      margin-bottom: 18px;
+      min-height: 180px;
       display: flex;
       align-items: flex-end;
     }
+
     .hero img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.42;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
     }
+
     .hero-overlay {
-      position: relative; z-index: 1; width: 100%; padding: 22px;
-      background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.92) 100%);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.92) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
     }
-    .hero h1 { margin: 0; font-size: 1.6rem; }
-    .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .hero p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .badge {
-      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent);
-      border: 1px solid var(--border); font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-weight: 700;
     }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    /* Botones de pestañas */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .tab-btn {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
     .tab-btn.active {
-      background: var(--accent); color: var(--accent-contrast); border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
     }
 
-    .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
+    /* Buscador y actualizar */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
     .search {
-      flex: 1; padding: 11px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    }
-    .btn-refresh {
-      padding: 11px 16px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer;
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
     }
 
+    .btn-refresh {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--accent);
+    }
+
+    /* Grilla de Áreas (Columna A desde fila 2) */
     .areas-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
       gap: 16px;
     }
-    .area-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px;
-    }
-    .area-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
-    }
-    .area-title { margin: 0; font-size: 1rem; color: var(--accent); }
-    .area-count {
-      font-size: 0.78rem; background: var(--accent-soft); color: var(--accent);
-      padding: 3px 8px; border-radius: 999px; font-weight: 700;
-    }
-    .link-list { display: flex; flex-direction: column; gap: 8px; }
-    .link-btn {
-      display: flex; justify-content: space-between; align-items: center;
-      text-decoration: none; background: var(--card); color: var(--text);
-      border: 1px solid var(--border); padding: 11px 14px; border-radius: 10px;
-      font-weight: 600; transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .link-btn:hover { border-color: var(--accent); transform: translateX(3px); }
 
-    .empty, .error {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted);
+    .area-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .error { color: #fca5a5; border-color: #7f1d1d; }
+
+    .area-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .area-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .area-count {
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .link-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(3px);
+    }
+
+    .link-arrow {
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .area-empty {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-style: italic;
+      padding: 6px 2px;
+    }
+
+    .empty,
+    .error {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .error {
+      color: #fca5a5;
+      border-color: #7f1d1d;
+    }
   </style>
 </head>
 <body>
@@ -109,49 +267,64 @@
       <img
         id="heroImg"
         src="./banner.jpg"
-        alt="Imagen principal"
+        alt="Imagen principal del portal"
         onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=60';"
       />
       <div class="hero-overlay">
         <div>
-          <h1 id="tituloPortal">Portal Universal</h1>
-          <p id="subtituloPortal">Detectando pestañas...</p>
+          <h1 id="tituloPortal">Portal de Accesos</h1>
+          <p id="subtituloPortal">Cargando pestañas y áreas...</p>
         </div>
-        <span id="temaBadge" class="badge">Tema: --</span>
+        <div class="badges">
+          <span id="modoBadge" class="badge">Modo: --</span>
+          <span id="temaBadge" class="badge">Diseño: --</span>
+        </div>
       </div>
     </section>
 
-    <nav id="tabs" class="tabs"></nav>
+    <nav id="tabs" class="tabs" aria-label="Pestañas del libro"></nav>
 
     <div class="toolbar">
-      <input id="buscador" class="search" type="search" placeholder="Buscar enlace o área..." oninput="renderAreas()" />
-      <button class="btn-refresh" onclick="iniciar(true)">Actualizar</button>
+      <input
+        id="buscador"
+        class="search"
+        type="search"
+        placeholder="Buscar por área o nombre del botón..."
+        oninput="renderAreas()"
+      />
+      <button class="btn-refresh" type="button" onclick="cargarPortal(true)">Actualizar</button>
     </div>
 
     <main id="contenido">
-      <div class="empty">Cargando pestañas...</div>
+      <div class="empty">Conectando con tu /exec...</div>
     </main>
   </div>
 
   <script>
-    // =========================================================
-    // ÚNICO PUNTO A PEGAR EN CADA REPO NUEVO DE GITHUB:
+    // =========================================================================
+    // CONFIGURACIÓN ÚNICA PARA CADA REPO DE GITHUB:
     const REPO_CONFIG = {
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbzybt9vsJ9VqCXf4xMPD5JQRWpMoGkKvLtw3uBuRCgPJ0kq4pPh1nALa3j-mqPWFZPH2w/exec',
-      SHEET_ID: '',        // Opcional si tu /exec ya tiene hoja por defecto
-      BANNER_URL: './banner.jpg'
+      SHEET_ID: '',                // Opcional: si el script está vinculado al Sheet, déjalo vacío
+      BANNER_URL: './banner.jpg'   // Imagen local en el repo o URL directa
     };
-    // =========================================================
+    // =========================================================================
 
     const TEMAS = [
-      { nombre: 'Océano', bg: '#0f172a', surface: '#1e293b', card: '#111827', border: '#334155', text: '#f8fafc', muted: '#94a3b8', accent: '#38bdf8', accentSoft: 'rgba(56,189,248,0.16)', contrast: '#0f172a', radius: '14px', cardMin: '280px' },
-      { nombre: 'Esmeralda', bg: '#071a16', surface: '#0f2e27', card: '#091f1a', border: '#1d4d42', text: '#ecfdf5', muted: '#86efac', accent: '#34d399', accentSoft: 'rgba(52,211,153,0.16)', contrast: '#052e24', radius: '18px', cardMin: '300px' },
-      { nombre: 'Ámbar', bg: '#181410', surface: '#292119', card: '#1c1611', border: '#4a3b2c', text: '#fef3c7', muted: '#d6b98c', accent: '#fbbf24', accentSoft: 'rgba(251,191,36,0.16)', contrast: '#1f1605', radius: '10px', cardMin: '260px' },
-      { nombre: 'Violeta', bg: '#120d24', surface: '#21183d', card: '#16102b', border: '#3b2b6b', text: '#f5f3ff', muted: '#c4b5fd', accent: '#a78bfa', accentSoft: 'rgba(167,139,250,0.18)', contrast: '#140c29', radius: '20px', cardMin: '290px' },
-      { nombre: 'Coral', bg: '#1b1114', surface: '#2d1b20', card: '#1e1215', border: '#523039', text: '#fff1f2', muted: '#fda4af', accent: '#fb7185', accentSoft: 'rgba(251,113,133,0.16)', contrast: '#2a0c13', radius: '16px', cardMin: '285px' }
+      { nombre: 'Océano',    bg: '#0f172a', surface: '#1e293b', card: '#111827', border: '#334155', text: '#f8fafc', muted: '#94a3b8', accent: '#38bdf8', accentSoft: 'rgba(56,189,248,0.16)',  contrast: '#0f172a', radius: '14px', cardMin: '280px' },
+      { nombre: 'Esmeralda', bg: '#071a16', surface: '#0f2e27', card: '#091f1a', border: '#1d4d42', text: '#ecfdf5', muted: '#86efac', accent: '#34d399', accentSoft: 'rgba(52,211,153,0.16)',  contrast: '#052e24', radius: '18px', cardMin: '300px' },
+      { nombre: 'Ámbar',     bg: '#181410', surface: '#292119', card: '#1c1611', border: '#4a3b2c', text: '#fef3c7', muted: '#d6b98c', accent: '#fbbf24', accentSoft: 'rgba(251,191,36,0.16)',  contrast: '#1f1605', radius: '10px', cardMin: '260px' },
+      { nombre: 'Violeta',   bg: '#120d24', surface: '#21183d', card: '#16102b', border: '#3b2b6b', text: '#f5f3ff', muted: '#c4b5fd', accent: '#a78bfa', accentSoft: 'rgba(167,139,250,0.18)', contrast: '#140c29', radius: '20px', cardMin: '290px' },
+      { nombre: 'Coral',     bg: '#1b1114', surface: '#2d1b20', card: '#1e1215', border: '#523039', text: '#fff1f2', muted: '#fda4af', accent: '#fb7185', accentSoft: 'rgba(251,113,133,0.16)', contrast: '#2a0c13', radius: '16px', cardMin: '285px' }
     ];
 
-    function hashUrl(str) {
+    let estado = {
+      pestanas: [],
+      activa: '',
+      areas: []
+    };
+
+    function hashTexto(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
         h ^= str.charCodeAt(i);
@@ -161,69 +334,95 @@
     }
 
     function aplicarDisenoPorExec() {
-      const idx = hashUrl(REPO_CONFIG.EXEC_URL + '|' + REPO_CONFIG.SHEET_ID) % TEMAS.length;
+      const idx = hashTexto(REPO_CONFIG.EXEC_URL + '|' + REPO_CONFIG.SHEET_ID) % TEMAS.length;
       const t = TEMAS[idx];
-      const r = document.documentElement.style;
-      r.setProperty('--bg', t.bg);
-      r.setProperty('--surface', t.surface);
-      r.setProperty('--card', t.card);
-      r.setProperty('--border', t.border);
-      r.setProperty('--text', t.text);
-      r.setProperty('--muted', t.muted);
-      r.setProperty('--accent', t.accent);
-      r.setProperty('--accent-soft', t.accentSoft);
-      r.setProperty('--accent-contrast', t.contrast);
-      r.setProperty('--radius', t.radius);
-      r.setProperty('--card-min', t.cardMin);
+      const root = document.documentElement.style;
+
+      root.setProperty('--bg', t.bg);
+      root.setProperty('--surface', t.surface);
+      root.setProperty('--card', t.card);
+      root.setProperty('--border', t.border);
+      root.setProperty('--text', t.text);
+      root.setProperty('--muted', t.muted);
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--accent-soft', t.accentSoft);
+      root.setProperty('--accent-contrast', t.contrast);
+      root.setProperty('--radius', t.radius);
+      root.setProperty('--card-min', t.cardMin);
+
       document.getElementById('heroImg').src = REPO_CONFIG.BANNER_URL || './banner.jpg';
       document.getElementById('temaBadge').textContent = `Diseño: ${t.nombre}`;
     }
 
-    let estado = { pestanas: [], activa: '', areas: [] };
-
-    function urlApi(params) {
+    function construirUrl(params) {
       const u = new URL(REPO_CONFIG.EXEC_URL);
-      Object.entries(params).forEach(([k, v]) => { if (v) u.searchParams.set(k, v); });
-      if (REPO_CONFIG.SHEET_ID) u.searchParams.set('sheet', REPO_CONFIG.SHEET_ID);
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== '' && v !== undefined && v !== null) {
+          u.searchParams.set(k, v);
+        }
+      });
+      if (REPO_CONFIG.SHEET_ID) {
+        u.searchParams.set('sheet', REPO_CONFIG.SHEET_ID);
+      }
       return u.toString();
     }
 
-    async function iniciar(refresh = false) {
+    async function cargarPortal(forzarRefresh = false) {
       aplicarDisenoPorExec();
       const cont = document.getElementById('contenido');
 
-      if (!REPO_CONFIG.EXEC_URL || REPO_CONFIG.EXEC_URL.includes('PEGA_AQUI_EL_NUEVO_EXEC')) {
-        cont.innerHTML = '<div class="error">Pega el URL /exec en REPO_CONFIG.EXEC_URL dentro de index.html.</div>';
+      if (!REPO_CONFIG.EXEC_URL || REPO_CONFIG.EXEC_URL.includes('PEGA_AQUI_TU_URL_EXEC')) {
+        cont.innerHTML = '<div class="error">Pega tu URL /exec en <b>REPO_CONFIG.EXEC_URL</b> dentro de index.html.</div>';
         return;
       }
 
-      cont.innerHTML = '<div class="empty">Detectando pestañas...</div>';
+      cont.innerHTML = '<div class="empty">Cargando estructura desde Google Sheets...</div>';
 
       try {
-        const res = await fetch(urlApi({ action: 'portal', refresh: refresh ? '1' : '' }), { cache: 'no-store' });
+        const res = await fetch(
+          construirUrl({ action: 'portal', refresh: forzarRefresh ? '1' : '' }),
+          { cache: 'no-store' }
+        );
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Error al leer el portal.');
+        if (!data.ok) throw new Error(data.error || 'No se pudo leer el portal.');
 
-        document.getElementById('tituloPortal').textContent = data.titulo || document.title;
-        estado.pestanas = (data.pestanas || []).map(p => typeof p === 'string' ? { nombre: p } : p);
+        document.getElementById('tituloPortal').textContent = data.titulo || 'Portal de Accesos';
+        document.getElementById('modoBadge').textContent = `Modo: ${data.modo || 'Auto'}`;
 
+        estado.pestanas = data.pestanas || [];
         renderTabs();
-        const primera = (data.inicial && data.inicial.pestana) || (estado.pestanas[0] && estado.pestanas[0].nombre) || '';
-        if (primera) {
-          await abrirPestana(primera, refresh);
+
+        const objetivo = (forzarRefresh && estado.activa)
+          ? estado.activa
+          : (data.inicial && data.inicial.pestana) || (estado.pestanas[0] && estado.pestanas[0].nombre) || '';
+
+        if (!objetivo) {
+          cont.innerHTML = '<div class="empty">No se detectaron pestañas disponibles.</div>';
+          return;
+        }
+
+        // Si ya vino la pestaña inicial cargada y no es refresh forzado, la mostramos directo
+        if (!forzarRefresh && data.inicial && data.inicial.pestana === objetivo) {
+          estado.activa = objetivo;
+          renderTabs();
+          document.getElementById('subtituloPortal').textContent = `Pestaña activa: ${objetivo}`;
+          estado.areas = data.inicial.areas || [];
+          renderAreas(data.inicial.vacia, data.inicial.mensaje);
         } else {
-          cont.innerHTML = '<div class="empty">No se detectaron pestañas.</div>';
+          await abrirPestana(objetivo, forzarRefresh);
         }
       } catch (err) {
-        cont.innerHTML = `<div class="error">${esc(err.message)}</div>`;
+        cont.innerHTML = `<div class="error">Error de conexión: ${esc(err.message)}</div>`;
       }
     }
 
     function renderTabs() {
       const nav = document.getElementById('tabs');
       nav.innerHTML = '';
+
       estado.pestanas.forEach(p => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'tab-btn' + (p.nombre === estado.activa ? ' active' : '');
         btn.textContent = p.nombre;
         btn.onclick = () => abrirPestana(p.nombre, false);
@@ -231,61 +430,92 @@
       });
     }
 
-    async function abrirPestana(nombre, refresh = false) {
+    async function abrirPestana(nombre, forzarRefresh = false) {
       estado.activa = nombre;
       renderTabs();
-      document.getElementById('subtituloPortal').textContent = `Pestaña: ${nombre}`;
+      document.getElementById('subtituloPortal').textContent = `Pestaña activa: ${nombre}`;
 
       const cont = document.getElementById('contenido');
-      cont.innerHTML = `<div class="empty">Cargando ${esc(nombre)}...</div>`;
+      cont.innerHTML = `<div class="empty">Cargando áreas de "${esc(nombre)}"...</div>`;
 
       try {
-        const res = await fetch(urlApi({ action: 'tab', name: nombre, refresh: refresh ? '1' : '' }), { cache: 'no-store' });
+        const res = await fetch(
+          construirUrl({ action: 'tab', name: nombre, refresh: forzarRefresh ? '1' : '' }),
+          { cache: 'no-store' }
+        );
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Error al cargar pestaña.');
+        if (!data.ok) throw new Error(data.error || 'Error al cargar la pestaña.');
 
         estado.areas = data.areas || [];
-        if (data.vacia || !estado.areas.length) {
-          cont.innerHTML = `<div class="empty">${esc(data.mensaje || 'Sin enlaces en esta pestaña.')}</div>`;
-          return;
-        }
-        renderAreas();
+        renderAreas(data.vacia, data.mensaje);
       } catch (err) {
-        cont.innerHTML = `<div class="error">${esc(err.message)}</div>`;
+        cont.innerHTML = `<div class="error">Error en "${esc(nombre)}": ${esc(err.message)}</div>`;
       }
     }
 
-    function renderAreas() {
-      const q = document.getElementById('buscador').value.trim().toLowerCase();
+    function renderAreas(estaVacia = false, mensajeVacio = '') {
       const cont = document.getElementById('contenido');
+      const q = document.getElementById('buscador').value.trim().toLowerCase();
+
+      if (estaVacia && !estado.areas.length) {
+        cont.innerHTML = `<div class="empty">${esc(mensajeVacio || 'Sin enlaces cargados en esta pestaña.')}</div>`;
+        return;
+      }
 
       const filtradas = estado.areas
-        .map(g => {
-          const matchArea = g.area.toLowerCase().includes(q);
-          const links = q && !matchArea ? g.links.filter(l => l.nombre.toLowerCase().includes(q)) : g.links;
-          return { ...g, links };
+        .map(grupo => {
+          const links = Array.isArray(grupo.links) ? grupo.links : [];
+          const coincideArea = String(grupo.area || '').toLowerCase().includes(q);
+          const linksFiltrados = (q && !coincideArea)
+            ? links.filter(l => String(l.nombre || '').toLowerCase().includes(q))
+            : links;
+
+          return {
+            area: grupo.area,
+            links: linksFiltrados,
+            mostrar: q ? (coincideArea || linksFiltrados.length > 0) : true
+          };
         })
-        .filter(g => g.links.length > 0);
+        .filter(g => g.mostrar);
 
       if (!filtradas.length) {
-        cont.innerHTML = '<div class="empty">No hay resultados.</div>';
+        cont.innerHTML = `<div class="empty">${esc(mensajeVacio || 'No se encontraron áreas ni botones con ese filtro.')}</div>`;
         return;
       }
 
       const grid = document.createElement('div');
       grid.className = 'areas-grid';
-      filtradas.forEach(g => {
+
+      filtradas.forEach(grupo => {
         const card = document.createElement('section');
         card.className = 'area-card';
-        card.innerHTML = `
-          <div class="area-header">
-            <h2 class="area-title">${esc(g.area)}</h2>
-            <span class="area-count">${g.links.length}</span>
-          </div>
-          <div class="link-list">
-            ${g.links.map(l => `<a class="link-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.nombre)}</span><span>↗</span></a>`).join('')}
-          </div>
+
+        const header = document.createElement('div');
+        header.className = 'area-header';
+        header.innerHTML = `
+          <h2 class="area-title">${esc(grupo.area)}</h2>
+          <span class="area-count">${grupo.links.length}</span>
         `;
+
+        const list = document.createElement('div');
+        list.className = 'link-list';
+
+        if (grupo.links.length === 0) {
+          list.innerHTML = '<div class="area-empty">Sin enlaces registrados todavía en esta área.</div>';
+        } else {
+          grupo.links.forEach(link => {
+            const a = document.createElement('a');
+            a.className = 'link-btn';
+            a.href = link.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.innerHTML = `<span>${esc(link.nombre)}</span><span class="link-arrow">↗</span>`;
+            list.appendChild(a);
+          });
+        }
+
+        card.appendChild(header);
+        card.appendChild(list);
         grid.appendChild(card);
       });
 
@@ -293,11 +523,15 @@
       cont.appendChild(grid);
     }
 
-    function esc(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function esc(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    iniciar(false);
+    cargarPortal(false);
   </script>
 </body>
 </html>
