@@ -6,496 +6,266 @@
   <title>Portal de Accesos</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --card: #111827;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-contrast: #0f172a;
-      --radius: 14px;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     body {
       margin: 0;
-      background: var(--bg);
+      background: radial-gradient(circle at top left, #ffffff 0%, var(--bg) 65%);
       color: var(--text);
       padding: 20px;
       min-height: 100vh;
     }
+    .app { max-width: 1380px; margin: 0 auto; }
 
-    .app {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    /* Cabecera principal */
     .hero {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--surface);
-      margin-bottom: 18px;
-      min-height: 165px;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .hero img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.38;
-    }
-
-    .hero-overlay {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      padding: 22px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.94) 100%);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: 1.65rem;
-    }
-
-    .hero p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      font-size: 0.78rem;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      font-weight: 700;
-    }
-
-    /* Navegación de pestañas (si hay más de 1) */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      background: #0f172a;
       margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
-    }
-
-    /* Buscador y botón actualizar */
-    .toolbar {
+      min-height: 125px;
       display: flex;
-      gap: 10px;
-      margin-bottom: 22px;
+      align-items: flex-end;
+    }
+    .hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.35;
+    }
+    .hero-overlay {
+      position: relative; z-index: 1; width: 100%; padding: 18px 22px;
+      background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.55) 100%);
+      color: #fff;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .hero h1 { margin: 0; font-size: 1.45rem; }
+    .hero p { margin: 3px 0 0; color: #cbd5e1; font-size: 0.88rem; }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .btn-refresh {
+      padding: 8px 14px; border-radius: 9px; border: none;
+      background: #fff; color: #0f172a; font-weight: 700; font-size: 0.86rem; cursor: pointer;
     }
 
     .search {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.94rem;
+      width: 100%; padding: 11px 14px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.92rem; margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
     }
 
-    .btn-refresh {
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-refresh:hover {
-      border-color: var(--accent);
-    }
-
-    /* Bloques rectangulares por Área (Columna A desde A2) */
-    .areas-container {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .area-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    /* Título rectangular del área */
-    .area-banner {
-      background: linear-gradient(90deg, var(--accent) 0%, #0284c7 100%);
-      color: var(--accent-contrast);
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 1.02rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .area-count {
-      background: rgba(15, 23, 42, 0.22);
-      color: var(--accent-contrast);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    /* Grilla de botones dentro de cada área */
-    .buttons-grid {
-      padding: 16px;
+    .areas-board {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .area-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+    }
+    .area-title-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .area-title-left { display: flex; align-items: center; gap: 10px; }
+    .area-bar { width: 4px; height: 20px; border-radius: 999px; background: var(--bar-color, #f97316); }
+    .area-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .area-count {
+      font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
     }
 
-    .link-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.93rem;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    .area-buttons { display: flex; flex-direction: column; gap: 10px; }
+    .link-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      text-decoration: none; background: var(--card); color: var(--text);
+      border: 1px solid #cbd5e1; border-left: 3px solid var(--bar-color, #2563eb);
+      border-radius: 12px; padding: 12px 14px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-1px); border-color: #2563eb;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.1);
+    }
+    .link-meta { min-width: 0; }
+    .link-name { font-weight: 700; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-icon {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft);
+      color: var(--accent-text); display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
     }
 
-    .link-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
+    .empty, .error {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; text-align: center; color: var(--muted);
     }
-
-    .link-arrow {
-      color: var(--accent);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .area-empty {
-      padding: 16px;
-      color: var(--muted);
-      font-style: italic;
-      font-size: 0.9rem;
-    }
-
-    .empty,
-    .error {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .error {
-      color: #fca5a5;
-      border-color: #7f1d1d;
-    }
+    .error { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
   </style>
 </head>
 <body>
   <div class="app">
     <section class="hero">
       <img
-        id="heroImg"
         src="./banner.jpg"
-        alt="Imagen principal"
+        alt="Portada"
         onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=60';"
       />
       <div class="hero-overlay">
         <div>
           <h1 id="tituloPortal">Portal de Accesos</h1>
-          <p id="subtituloPortal">Cargando áreas y enlaces...</p>
+          <p id="subtituloPortal">Cargando columnas desde Datos...</p>
         </div>
-        <div class="badges">
-          <span id="modoBadge" class="badge">Modo: --</span>
-          <span id="totalBadge" class="badge">Áreas: --</span>
+        <div class="hero-actions">
+          <span id="areasBadge" class="pill">Bloques: --</span>
+          <button class="btn-refresh" type="button" onclick="cargarDatos(true)">Actualizar</button>
         </div>
       </div>
     </section>
 
-    <nav id="tabs" class="tabs" aria-label="Pestañas"></nav>
-
-    <div class="toolbar">
-      <input
-        id="buscador"
-        class="search"
-        type="search"
-        placeholder="Buscar por área o nombre del botón..."
-        oninput="renderAreas()"
-      />
-      <button class="btn-refresh" type="button" onclick="cargarPortal(true)">Actualizar</button>
-    </div>
+    <input
+      id="buscador"
+      class="search"
+      type="search"
+      placeholder="Buscar título o enlace..."
+      oninput="renderAreas()"
+    />
 
     <main id="contenido">
-      <div class="empty">Conectando con tu Google Sheet...</div>
+      <div class="empty">Conectando con Google Sheets...</div>
     </main>
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN YA CONECTADA A TU EXEC Y DRIVE:
     const REPO_CONFIG = {
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbzybt9vsJ9VqCXf4xMPD5JQRWpMoGkKvLtw3uBuRCgPJ0kq4pPh1nALa3j-mqPWFZPH2w/exec',
-      SHEET_ID: '1SHEvgusB_2yApcmRqviqGAPqa9PZZr6Lv6eYbm7dGhI',
-      BANNER_URL: './banner.jpg'
-    };
-    // =========================================================================
-
-    let estado = {
-      pestanas: [],
-      activa: '',
-      areas: []
+      SHEET_ID: '1SHEvgusB_2yApcmRqviqGAPqa9PZZr6Lv6eYbm7dGhI'
     };
 
-    function construirUrl(params) {
+    const COLORES = ['#f97316', '#2563eb', '#10b981', '#8b5cf6', '#ec4899', '#0ea5e9'];
+    let areasData = [];
+
+    function construirUrl(refresh = false) {
       const u = new URL(REPO_CONFIG.EXEC_URL);
-      Object.entries(params).forEach(([k, v]) => {
-        if (v !== '' && v !== undefined && v !== null) {
-          u.searchParams.set(k, v);
-        }
-      });
-      if (REPO_CONFIG.SHEET_ID) {
-        u.searchParams.set('sheet', REPO_CONFIG.SHEET_ID);
-      }
+      u.searchParams.set('action', 'portal');
+      if (REPO_CONFIG.SHEET_ID) u.searchParams.set('sheet', REPO_CONFIG.SHEET_ID);
+      if (refresh) u.searchParams.set('refresh', '1');
       return u.toString();
     }
 
-    async function cargarPortal(forzarRefresh = false) {
-      document.getElementById('heroImg').src = REPO_CONFIG.BANNER_URL;
+    function tipoUrl(url) {
+      const s = String(url || '').toLowerCase();
+      if (s.includes('spreadsheets')) return 'Google Sheets';
+      if (s.includes('powerbi.com')) return 'Power BI';
+      if (s.includes('sharepoint.com') || s.includes('1drv.ms')) return 'OneDrive / SharePoint';
+      if (s.includes('drive.google.com')) return 'Carpeta Drive';
+      return 'Acceso web';
+    }
+
+    async function cargarDatos(refresh = false) {
       const cont = document.getElementById('contenido');
-      cont.innerHTML = '<div class="empty">Cargando estructura desde Google Sheets...</div>';
+      cont.innerHTML = '<div class="empty">Cargando enlaces desde Datos...</div>';
 
       try {
-        const res = await fetch(
-          construirUrl({ action: 'portal', refresh: forzarRefresh ? '1' : '' }),
-          { cache: 'no-store' }
-        );
+        const res = await fetch(construirUrl(refresh), { cache: 'no-store' });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'No se pudo leer el portal.');
+        if (!data.ok) throw new Error(data.error || 'Error al leer Datos.');
 
         document.getElementById('tituloPortal').textContent = data.titulo || 'Portal de Accesos';
-        document.getElementById('modoBadge').textContent = `Modo: ${data.modo || 'Auto'}`;
-
-        estado.pestanas = data.pestanas || [];
-        renderTabs();
-
-        const objetivo = (forzarRefresh && estado.activa)
-          ? estado.activa
-          : (data.inicial && data.inicial.pestana) || (estado.pestanas[0] && estado.pestanas[0].nombre) || '';
-
-        if (!objetivo) {
-          cont.innerHTML = '<div class="empty">No se detectaron pestañas con datos.</div>';
-          return;
-        }
-
-        if (!forzarRefresh && data.inicial && data.inicial.pestana === objetivo) {
-          estado.activa = objetivo;
-          renderTabs();
-          document.getElementById('subtituloPortal').textContent = `Pestaña activa: ${objetivo}`;
-          estado.areas = data.inicial.areas || [];
-          renderAreas(data.inicial.vacia, data.inicial.mensaje);
-        } else {
-          await abrirPestana(objetivo, forzarRefresh);
-        }
+        areasData = (data.inicial && data.inicial.areas) || data.areas || [];
+        document.getElementById('subtituloPortal').textContent = `Origen: ${data.pestana || 'Datos'}`;
+        renderAreas();
       } catch (err) {
-        cont.innerHTML = `<div class="error">Error de conexión: ${esc(err.message)}</div>`;
+        cont.innerHTML = `<div class="error">Error: ${esc(err.message)}</div>`;
       }
     }
 
-    function renderTabs() {
-      const nav = document.getElementById('tabs');
-      nav.innerHTML = '';
-
-      // Si solo hay una pestaña, no hace falta mostrar barra de botones duplicada
-      if (estado.pestanas.length <= 1) {
-        nav.style.display = 'none';
-        return;
-      }
-
-      nav.style.display = 'flex';
-      estado.pestanas.forEach(p => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tab-btn' + (p.nombre === estado.activa ? ' active' : '');
-        btn.textContent = p.nombre;
-        btn.onclick = () => abrirPestana(p.nombre, false);
-        nav.appendChild(btn);
-      });
-    }
-
-    async function abrirPestana(nombre, forzarRefresh = false) {
-      estado.activa = nombre;
-      renderTabs();
-      document.getElementById('subtituloPortal').textContent = `Pestaña activa: ${nombre}`;
-
-      const cont = document.getElementById('contenido');
-      cont.innerHTML = `<div class="empty">Cargando áreas de "${esc(nombre)}"...</div>`;
-
-      try {
-        const res = await fetch(
-          construirUrl({ action: 'tab', name: nombre, refresh: forzarRefresh ? '1' : '' }),
-          { cache: 'no-store' }
-        );
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Error al cargar la pestaña.');
-
-        estado.areas = data.areas || [];
-        renderAreas(data.vacia, data.mensaje);
-      } catch (err) {
-        cont.innerHTML = `<div class="error">Error en "${esc(nombre)}": ${esc(err.message)}</div>`;
-      }
-    }
-
-    function renderAreas(estaVacia = false, mensajeVacio = '') {
+    function renderAreas() {
       const cont = document.getElementById('contenido');
       const q = document.getElementById('buscador').value.trim().toLowerCase();
 
-      if (estaVacia && !estado.areas.length) {
-        document.getElementById('totalBadge').textContent = 'Áreas: 0';
-        cont.innerHTML = `<div class="empty">${esc(mensajeVacio || 'Sin enlaces cargados en esta pestaña.')}</div>`;
-        return;
-      }
-
-      const filtradas = estado.areas
+      const filtradas = areasData
         .map(grupo => {
           const links = Array.isArray(grupo.links) ? grupo.links : [];
-          const coincideArea = String(grupo.area || '').toLowerCase().includes(q);
-          const linksFiltrados = (q && !coincideArea)
+          const matchArea = String(grupo.area || '').toLowerCase().includes(q);
+          const linksFiltrados = (q && !matchArea)
             ? links.filter(l => String(l.nombre || '').toLowerCase().includes(q))
             : links;
-
           return {
             area: grupo.area,
             links: linksFiltrados,
-            mostrar: q ? (coincideArea || linksFiltrados.length > 0) : true
+            mostrar: q ? (matchArea || linksFiltrados.length > 0) : true
           };
         })
         .filter(g => g.mostrar);
 
-      document.getElementById('totalBadge').textContent = `Áreas: ${filtradas.length}`;
+      document.getElementById('areasBadge').textContent = `Bloques: ${filtradas.length}`;
 
       if (!filtradas.length) {
-        cont.innerHTML = `<div class="empty">${esc(mensajeVacio || 'No se encontraron áreas ni botones con ese filtro.')}</div>`;
+        cont.innerHTML = '<div class="empty">No se encontraron enlaces.</div>';
         return;
       }
 
-      const wrapper = document.createElement('div');
-      wrapper.className = 'areas-container';
+      const board = document.createElement('div');
+      board.className = 'areas-board';
 
-      filtradas.forEach(grupo => {
-        const box = document.createElement('section');
-        box.className = 'area-box';
+      filtradas.forEach((grupo, idx) => {
+        const color = COLORES[idx % COLORES.length];
+        const panel = document.createElement('section');
+        panel.className = 'area-panel';
+        panel.style.setProperty('--bar-color', color);
 
-        const banner = document.createElement('div');
-        banner.className = 'area-banner';
-        banner.innerHTML = `
-          <span>${esc(grupo.area)}</span>
-          <span class="area-count">${grupo.links.length}</span>
+        panel.innerHTML = `
+          <div class="area-title-row">
+            <div class="area-title-left">
+              <span class="area-bar"></span>
+              <h2 class="area-title">${esc(grupo.area)}</h2>
+            </div>
+            <span class="area-count">${grupo.links.length}</span>
+          </div>
+          <div class="area-buttons">
+            ${
+              grupo.links.length
+                ? grupo.links.map(l => `
+                    <a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+                      <div class="link-meta">
+                        <div class="link-name">${esc(l.nombre)}</div>
+                        <div class="link-sub">${esc(tipoUrl(l.url))}</div>
+                      </div>
+                      <span class="link-icon">↗</span>
+                    </a>
+                  `).join('')
+                : '<div class="link-sub">Sin enlaces registrados</div>'
+            }
+          </div>
         `;
-        box.appendChild(banner);
-
-        if (grupo.links.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'area-empty';
-          empty.textContent = 'Sin enlaces registrados en esta área.';
-          box.appendChild(empty);
-        } else {
-          const grid = document.createElement('div');
-          grid.className = 'buttons-grid';
-
-          grupo.links.forEach(link => {
-            const a = document.createElement('a');
-            a.className = 'link-btn';
-            a.href = link.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.innerHTML = `<span>${esc(link.nombre)}</span><span class="link-arrow">↗</span>`;
-            grid.appendChild(a);
-          });
-
-          box.appendChild(grid);
-        }
-
-        wrapper.appendChild(box);
+        board.appendChild(panel);
       });
 
       cont.innerHTML = '';
-      cont.appendChild(wrapper);
+      cont.appendChild(board);
     }
 
-    function esc(texto) {
-      return String(texto || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    cargarPortal(false);
+    cargarDatos(false);
   </script>
 </body>
 </html>
